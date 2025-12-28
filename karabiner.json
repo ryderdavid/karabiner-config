@@ -94,10 +94,7 @@
                                 "to": [
                                     {
                                         "key_code": "a",
-                                        "modifiers": {
-                                            "mandatory": ["left_control"],
-                                            "optional": ["any"]
-                                        }
+                                        "modifiers": ["left_control"]
                                     }
                                 ],
                                 "type": "basic"
@@ -113,6 +110,24 @@
                                     "modifiers": { "optional": ["any"] }
                                 },
                                 "to": [{ "key_code": "fn" }],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Caps Lock + Space to open Claude voice mode (Cmd+Opt+Shift+Space)",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "spacebar",
+                                    "modifiers": { "mandatory": ["fn"] }
+                                },
+                                "to": [
+                                    {
+                                        "key_code": "spacebar",
+                                        "modifiers": ["left_command", "left_option", "left_shift"]
+                                    }
+                                ],
                                 "type": "basic"
                             }
                         ]
@@ -307,26 +322,6 @@
                         ]
                     },
                     {
-                        "description": "Caps Lock + ` to globally open new Terminal tab",
-                        "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "grave_accent_and_tilde",
-                                    "modifiers": {
-                                        "mandatory": ["fn"],
-                                        "optional": ["any"]
-                                    }
-                                },
-                                "to": [
-                                    {
-                                        "shell_command": "open -a Terminal && osascript -e 'tell application \"System Events\" to tell process \"Terminal\" to keystroke \"t\" using command down'"
-                                    }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
                         "description": "Caps Lock + T to focus NotePlan and go to today (Cmd+T)",
                         "manipulators": [
                             {
@@ -347,7 +342,7 @@
                         ]
                     },
                     {
-                        "description": "Cursor AI Agent Macros",
+                        "description": "Cursor AI Agent Macros (Caps Lock + 1-7)",
                         "manipulators": [
                             {
                                 "conditions": [
@@ -359,8 +354,121 @@
                                     }
                                 ],
                                 "from": {
-                                    "key_code": "c",
-                                    "modifiers": { "mandatory": ["left_control"] }
+                                    "key_code": "1",
+                                    "modifiers": { "mandatory": ["fn"] }
+                                },
+                                "to": [
+                                    {
+                                        "hold_down_milliseconds": 100,
+                                        "key_code": "escape"
+                                    },
+                                    {
+                                        "hold_down_milliseconds": 200,
+                                        "key_code": "f",
+                                        "modifiers": ["left_command", "left_option", "left_control"]
+                                    },
+                                    {
+                                        "hold_down_milliseconds": 400,
+                                        "key_code": "slash",
+                                        "modifiers": ["left_command"]
+                                    },
+                                    { "key_code": "return_or_enter" },
+                                    { "key_code": "escape" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.todesktop\\.230313mzl4w4u92$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "2",
+                                    "modifiers": { "mandatory": ["fn"] }
+                                },
+                                "to": [
+                                    {
+                                        "hold_down_milliseconds": 100,
+                                        "key_code": "escape"
+                                    },
+                                    {
+                                        "hold_down_milliseconds": 200,
+                                        "key_code": "f",
+                                        "modifiers": ["left_command", "left_option", "left_control"]
+                                    },
+                                    {
+                                        "hold_down_milliseconds": 400,
+                                        "key_code": "slash",
+                                        "modifiers": ["left_command"]
+                                    },
+                                    {
+                                        "key_code": "s",
+                                        "modifiers": ["left_shift"]
+                                    },
+                                    { "key_code": "o" },
+                                    { "key_code": "n" },
+                                    { "key_code": "n" },
+                                    { "key_code": "e" },
+                                    { "key_code": "t" },
+                                    { "key_code": "return_or_enter" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.todesktop\\.230313mzl4w4u92$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "3",
+                                    "modifiers": { "mandatory": ["fn"] }
+                                },
+                                "to": [
+                                    {
+                                        "hold_down_milliseconds": 100,
+                                        "key_code": "escape"
+                                    },
+                                    {
+                                        "hold_down_milliseconds": 200,
+                                        "key_code": "f",
+                                        "modifiers": ["left_command", "left_option", "left_control"]
+                                    },
+                                    {
+                                        "hold_down_milliseconds": 400,
+                                        "key_code": "slash",
+                                        "modifiers": ["left_command"]
+                                    },
+                                    {
+                                        "key_code": "o",
+                                        "modifiers": ["left_shift"]
+                                    },
+                                    { "key_code": "p" },
+                                    { "key_code": "u" },
+                                    { "key_code": "s" },
+                                    { "key_code": "return_or_enter" }
+                                ],
+                                "type": "basic"
+                            },
+                            {
+                                "conditions": [
+                                    {
+                                        "bundle_identifiers": [
+                                            "^com\\.todesktop\\.230313mzl4w4u92$"
+                                        ],
+                                        "type": "frontmost_application_if"
+                                    }
+                                ],
+                                "from": {
+                                    "key_code": "4",
+                                    "modifiers": { "mandatory": ["fn"] }
                                 },
                                 "to": [
                                     {
@@ -406,8 +514,8 @@
                                     }
                                 ],
                                 "from": {
-                                    "key_code": "c",
-                                    "modifiers": { "mandatory": ["left_control", "left_shift"] }
+                                    "key_code": "5",
+                                    "modifiers": { "mandatory": ["fn"] }
                                 },
                                 "to": [
                                     {
@@ -461,8 +569,8 @@
                                     }
                                 ],
                                 "from": {
-                                    "key_code": "s",
-                                    "modifiers": { "mandatory": ["left_control"] }
+                                    "key_code": "6",
+                                    "modifiers": { "mandatory": ["fn"] }
                                 },
                                 "to": [
                                     {
@@ -480,53 +588,25 @@
                                         "modifiers": ["left_command"]
                                     },
                                     {
-                                        "key_code": "s",
+                                        "key_code": "g",
                                         "modifiers": ["left_shift"]
                                     },
-                                    { "key_code": "o" },
-                                    { "key_code": "n" },
-                                    { "key_code": "n" },
                                     { "key_code": "e" },
-                                    { "key_code": "t" },
-                                    { "key_code": "return_or_enter" }
-                                ],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
+                                    { "key_code": "m" },
+                                    { "key_code": "i" },
+                                    { "key_code": "n" },
+                                    { "key_code": "i" },
+                                    { "key_code": "spacebar" },
+                                    { "key_code": "3" },
+                                    { "key_code": "spacebar" },
                                     {
-                                        "bundle_identifiers": [
-                                            "^com\\.todesktop\\.230313mzl4w4u92$"
-                                        ],
-                                        "type": "frontmost_application_if"
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "o",
-                                    "modifiers": { "mandatory": ["left_control"] }
-                                },
-                                "to": [
-                                    {
-                                        "hold_down_milliseconds": 100,
-                                        "key_code": "escape"
-                                    },
-                                    {
-                                        "hold_down_milliseconds": 200,
                                         "key_code": "f",
-                                        "modifiers": ["left_command", "left_option", "left_control"]
-                                    },
-                                    {
-                                        "hold_down_milliseconds": 400,
-                                        "key_code": "slash",
-                                        "modifiers": ["left_command"]
-                                    },
-                                    {
-                                        "key_code": "o",
                                         "modifiers": ["left_shift"]
                                     },
-                                    { "key_code": "p" },
-                                    { "key_code": "u" },
+                                    { "key_code": "l" },
+                                    { "key_code": "a" },
                                     { "key_code": "s" },
+                                    { "key_code": "h" },
                                     { "key_code": "return_or_enter" }
                                 ],
                                 "type": "basic"
@@ -541,8 +621,8 @@
                                     }
                                 ],
                                 "from": {
-                                    "key_code": "a",
-                                    "modifiers": { "mandatory": ["left_control"] }
+                                    "key_code": "7",
+                                    "modifiers": { "mandatory": ["fn"] }
                                 },
                                 "to": [
                                     {
@@ -559,8 +639,25 @@
                                         "key_code": "slash",
                                         "modifiers": ["left_command"]
                                     },
-                                    { "key_code": "return_or_enter" },
-                                    { "key_code": "escape" }
+                                    {
+                                        "key_code": "g",
+                                        "modifiers": ["left_shift"]
+                                    },
+                                    { "key_code": "e" },
+                                    { "key_code": "m" },
+                                    { "key_code": "i" },
+                                    { "key_code": "n" },
+                                    { "key_code": "i" },
+                                    { "key_code": "spacebar" },
+                                    { "key_code": "3" },
+                                    { "key_code": "spacebar" },
+                                    {
+                                        "key_code": "p",
+                                        "modifiers": ["left_shift"]
+                                    },
+                                    { "key_code": "r" },
+                                    { "key_code": "o" },
+                                    { "key_code": "return_or_enter" }
                                 ],
                                 "type": "basic"
                             }
